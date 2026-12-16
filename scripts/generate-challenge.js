@@ -200,7 +200,7 @@ function createReadme(date, challenges) {
     return [
       `## Challenge ${number} — ${challenge.title}`,
       "",
-      index === 0 ? "**Required**" : "**Optional**",
+      index < 3 ? "**Required**" : "**Optional**",
       "",
       `Difficulty: ${challenge.difficulty}`,
       `Estimated time: ${challenge.estimatedMinutes} minutes`,
@@ -230,8 +230,8 @@ function createReadme(date, challenges) {
 }
 
 function writeChallenges(directory, date, challenges) {
-  if (challenges.length < 1 || challenges.length > 3) {
-    throw new Error("Expected 1–3 challenges.");
+  if (challenges.length < 3 || challenges.length > 5) {
+    throw new Error("Expected 3-5 challenges.");
   }
 
   // Validate all challenges before creating files.
