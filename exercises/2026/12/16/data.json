@@ -1,0 +1,147 @@
+[
+  [
+    {
+      "description": "Normalize SKUs and combine duplicates.",
+      "args": [
+        [
+          {
+            "sku": " ax-1 ",
+            "quantity": 3
+          },
+          {
+            "sku": "BX-2",
+            "quantity": 2
+          },
+          {
+            "sku": "AX-1",
+            "quantity": 4
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "sku": "AX-1",
+          "quantity": 7
+        },
+        {
+          "sku": "BX-2",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "description": "Ignore blank SKUs and nonpositive quantities.",
+      "args": [
+        [
+          {
+            "sku": "  ",
+            "quantity": 5
+          },
+          {
+            "sku": "cx-3",
+            "quantity": 0
+          },
+          {
+            "sku": "dx-4",
+            "quantity": -2
+          },
+          {
+            "sku": " cx-3 ",
+            "quantity": 6
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "sku": "CX-3",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "description": "Return an empty array when there are no requests.",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  [
+    {
+      "description": "Handle fully and partially fulfilled requests.",
+      "args": [
+        [
+          {
+            "sku": "AX-1",
+            "quantity": 7
+          },
+          {
+            "sku": "BX-2",
+            "quantity": 2
+          }
+        ],
+        [
+          {
+            "sku": "AX-1",
+            "available": 4
+          },
+          {
+            "sku": "BX-2",
+            "available": 5
+          },
+          {
+            "sku": "CZ-3",
+            "available": 9
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "sku": "AX-1",
+          "requested": 7,
+          "allocated": 4,
+          "backordered": 3
+        },
+        {
+          "sku": "BX-2",
+          "requested": 2,
+          "allocated": 2,
+          "backordered": 0
+        }
+      ]
+    },
+    {
+      "description": "Backorder a request when its inventory item is missing.",
+      "args": [
+        [
+          {
+            "sku": "DX-4",
+            "quantity": 3
+          }
+        ],
+        []
+      ],
+      "expected": [
+        {
+          "sku": "DX-4",
+          "requested": 3,
+          "allocated": 0,
+          "backordered": 3
+        }
+      ]
+    },
+    {
+      "description": "Return no fulfillment entries when there are no requests.",
+      "args": [
+        [],
+        [
+          {
+            "sku": "AX-1",
+            "available": 10
+          }
+        ]
+      ],
+      "expected": []
+    }
+  ]
+]
