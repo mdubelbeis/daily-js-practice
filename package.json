@@ -5,7 +5,7 @@
   "description": "Daily JavaScript business logic and problem-solving challenges.",
   "main": "index.js",
   "scripts": {
-    "generate": "node scripts/generate-challenge.js",
+    "generate": "node --env-file-if-exists=.env scripts/generate-challenge.js",
     "test": "node --test \"exercises/**/*.test.js\"",
     "test:watch": "node --test --watch \"exercises/**/*.test.js\"",
     "test:daily": "node scripts/test-daily.js"

@@ -77,6 +77,9 @@ async function requestChallenges(date) {
     body: JSON.stringify({
       model: MODEL,
       instructions: prompt,
+      reasoning: {
+        effort: "medium",
+      },
       input: JSON.stringify({
         date,
         recentChallenges,
