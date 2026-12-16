@@ -14,18 +14,19 @@ working implementations independently.
 
 ## Daily Challenge Format
 
-- Generate one required core challenge.
-- Include one optional reinforcement challenge.
-- A third challenge is permitted only if it is very short
-  and reinforces the same fundamental skill.
-- Each challenge should take approximately 5–10 minutes.
-- Total estimated practice time: 10–20 minutes.
+- Generate 3–5 challenges each day.
+- Generate at least three core challenges.
+- Challenges four and five are optional reinforcement exercises.
+- Each core challenge should take approximately 3–5 minutes.
+- Total estimated practice time: 15–30 minutes.
 - Focus on one primary programming concept per challenge.
-- Limit each challenge to 1–3 simple business requirements.
-- Use small, easily understood datasets.
-- Use straightforward function signatures.
-- Prefer repetition with different data over introducing
-  unfamiliar concepts every day.
+- Limit each challenge to 1–3 simple requirements.
+- Reinforce similar programming patterns using different datasets.
+- Prioritize independent implementation and repetition.
+- Gradually combine familiar operations within the optional challenges.
+- Do not automatically increase overall difficulty.
+- Keep datasets small and requirements concise.
+- Prefer simple implementations over clever solutions.
 
 ## Current Learning Phase
 
