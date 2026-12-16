@@ -13,6 +13,12 @@
  * @param {string} role
  * @returns {string[]}
  */
+
 export function getActiveUsersByRole(users, role) {
-  // TODO: Implement solution.
+  return (
+    users
+      .filter((user) => user.active && user.roles.includes(role))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((user) => user.name) || []
+  );
 }
