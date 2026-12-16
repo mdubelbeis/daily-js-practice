@@ -1,0 +1,225 @@
+[
+  [
+    {
+      "description": "Review valid claims with different receipt rules.",
+      "args": [
+        [
+          {
+            "id": "c1",
+            "category": "travel",
+            "amountCents": 12000,
+            "receiptProvided": true
+          },
+          {
+            "id": "c2",
+            "category": "meals",
+            "amountCents": 6500,
+            "receiptProvided": false
+          },
+          {
+            "id": "c3",
+            "category": "supplies",
+            "amountCents": 1500,
+            "receiptProvided": false
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "c1",
+          "amountCents": 12000,
+          "status": "approved",
+          "reason": null
+        },
+        {
+          "id": "c2",
+          "amountCents": 6500,
+          "status": "needs_receipt",
+          "reason": "receipt_required"
+        },
+        {
+          "id": "c3",
+          "amountCents": 1500,
+          "status": "approved",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "description": "Check the meal threshold and a travel claim without a receipt.",
+      "args": [
+        [
+          {
+            "id": "c4",
+            "category": "meals",
+            "amountCents": 5000,
+            "receiptProvided": false
+          },
+          {
+            "id": "c5",
+            "category": "meals",
+            "amountCents": 5001,
+            "receiptProvided": false
+          },
+          {
+            "id": "c6",
+            "category": "travel",
+            "amountCents": 1,
+            "receiptProvided": false
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "c4",
+          "amountCents": 5000,
+          "status": "approved",
+          "reason": null
+        },
+        {
+          "id": "c5",
+          "amountCents": 5001,
+          "status": "needs_receipt",
+          "reason": "receipt_required"
+        },
+        {
+          "id": "c6",
+          "amountCents": 1,
+          "status": "needs_receipt",
+          "reason": "receipt_required"
+        }
+      ]
+    },
+    {
+      "description": "Reject invalid amounts and apply category validation first.",
+      "args": [
+        [
+          {
+            "id": "c7",
+            "category": "equipment",
+            "amountCents": 0,
+            "receiptProvided": false
+          },
+          {
+            "id": "c8",
+            "category": "supplies",
+            "amountCents": -10,
+            "receiptProvided": true
+          },
+          {
+            "id": "c9",
+            "category": "meals",
+            "amountCents": 12.5,
+            "receiptProvided": true
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "id": "c7",
+          "amountCents": 0,
+          "status": "rejected",
+          "reason": "invalid_category"
+        },
+        {
+          "id": "c8",
+          "amountCents": -10,
+          "status": "rejected",
+          "reason": "invalid_amount"
+        },
+        {
+          "id": "c9",
+          "amountCents": 12.5,
+          "status": "rejected",
+          "reason": "invalid_amount"
+        }
+      ]
+    },
+    {
+      "description": "Return an empty array when there are no claims.",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  [
+    {
+      "description": "Summarize reviews across all three statuses.",
+      "args": [
+        [
+          {
+            "id": "c1",
+            "amountCents": 12000,
+            "status": "approved",
+            "reason": null
+          },
+          {
+            "id": "c2",
+            "amountCents": 6500,
+            "status": "needs_receipt",
+            "reason": "receipt_required"
+          },
+          {
+            "id": "c3",
+            "amountCents": 1500,
+            "status": "approved",
+            "reason": null
+          },
+          {
+            "id": "c4",
+            "amountCents": -10,
+            "status": "rejected",
+            "reason": "invalid_amount"
+          }
+        ]
+      ],
+      "expected": {
+        "approvedCount": 2,
+        "approvedAmountCents": 13500,
+        "needsReceiptCount": 1,
+        "needsReceiptAmountCents": 6500,
+        "rejectedCount": 1
+      }
+    },
+    {
+      "description": "Return zeros for an empty review list.",
+      "args": [
+        []
+      ],
+      "expected": {
+        "approvedCount": 0,
+        "approvedAmountCents": 0,
+        "needsReceiptCount": 0,
+        "needsReceiptAmountCents": 0,
+        "rejectedCount": 0
+      }
+    },
+    {
+      "description": "Count rejected reviews without adding their amounts to either sum.",
+      "args": [
+        [
+          {
+            "id": "c5",
+            "amountCents": 0,
+            "status": "rejected",
+            "reason": "invalid_amount"
+          },
+          {
+            "id": "c6",
+            "amountCents": 800,
+            "status": "rejected",
+            "reason": "invalid_category"
+          }
+        ]
+      ],
+      "expected": {
+        "approvedCount": 0,
+        "approvedAmountCents": 0,
+        "needsReceiptCount": 0,
+        "needsReceiptAmountCents": 0,
+        "rejectedCount": 2
+      }
+    }
+  ]
+]
