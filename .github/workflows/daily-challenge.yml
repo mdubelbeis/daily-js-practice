@@ -2,7 +2,7 @@ name: Daily JavaScript Challenge
 
 on:
   schedule:
-    - cron: "30 4 * * *"
+    - cron: "17 0 * * *"
       timezone: "America/Chicago"
 
   workflow_dispatch:
@@ -38,6 +38,7 @@ jobs:
 
       - name: Generate daily challenges
         env:
+          TZ: America/Chicago
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           CHALLENGE_DATE: ${{ inputs.date }}
