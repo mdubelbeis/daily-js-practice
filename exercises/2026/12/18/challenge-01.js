@@ -1,6 +1,9 @@
 // See README.md for challenge requirements.
 
 export function findEmployee(employees, employeeId) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  return (
+    employees.find(
+      (emp) => Object.hasOwn(emp, "id") && emp.id === employeeId,
+    ) ?? null
+  );
 }
