@@ -1,0 +1,169 @@
+[
+  [
+    {
+      "description": "Find an employee in a list",
+      "args": [
+        [
+          {
+            "id": 1,
+            "name": "Mira"
+          },
+          {
+            "id": 2,
+            "name": "Dev"
+          }
+        ],
+        2
+      ],
+      "expected": {
+        "id": 2,
+        "name": "Dev"
+      }
+    },
+    {
+      "description": "Return null when the ID is absent",
+      "args": [
+        [
+          {
+            "id": 3,
+            "name": "Ari"
+          }
+        ],
+        4
+      ],
+      "expected": null
+    },
+    {
+      "description": "Search an empty list",
+      "args": [
+        [],
+        1
+      ],
+      "expected": null
+    }
+  ],
+  [
+    {
+      "description": "Count matching orders",
+      "args": [
+        [
+          {
+            "status": "open"
+          },
+          {
+            "status": "shipped"
+          },
+          {
+            "status": "open"
+          }
+        ],
+        "open"
+      ],
+      "expected": 2
+    },
+    {
+      "description": "No orders match",
+      "args": [
+        [
+          {
+            "status": "shipped"
+          }
+        ],
+        "open"
+      ],
+      "expected": 0
+    },
+    {
+      "description": "Count an empty list",
+      "args": [
+        [],
+        "open"
+      ],
+      "expected": 0
+    }
+  ],
+  [
+    {
+      "description": "Total several quantities",
+      "args": [
+        [
+          {
+            "name": "Pen",
+            "quantity": 4
+          },
+          {
+            "name": "Pad",
+            "quantity": 7
+          }
+        ]
+      ],
+      "expected": 11
+    },
+    {
+      "description": "Include a zero quantity",
+      "args": [
+        [
+          {
+            "name": "Folder",
+            "quantity": 0
+          },
+          {
+            "name": "Tape",
+            "quantity": 3
+          }
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "description": "Total an empty inventory",
+      "args": [
+        []
+      ],
+      "expected": 0
+    }
+  ],
+  [
+    {
+      "description": "Count high-priority tickets",
+      "args": [
+        [
+          {
+            "priority": "high"
+          },
+          {
+            "priority": "low"
+          },
+          {
+            "priority": "high"
+          }
+        ],
+        "high"
+      ],
+      "expected": 2
+    },
+    {
+      "description": "Count a different priority",
+      "args": [
+        [
+          {
+            "priority": "high"
+          },
+          {
+            "priority": "low"
+          }
+        ],
+        "low"
+      ],
+      "expected": 1
+    },
+    {
+      "description": "Count an empty ticket list",
+      "args": [
+        [],
+        "high"
+      ],
+      "expected": 0
+    }
+  ]
+]
