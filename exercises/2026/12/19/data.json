@@ -18,10 +18,7 @@
           }
         ]
       ],
-      "expected": [
-        "Notebook",
-        "Folder"
-      ]
+      "expected": ["Notebook", "Folder"]
     },
     {
       "description": "No products are active",
@@ -37,39 +34,28 @@
     },
     {
       "description": "Empty product array",
-      "args": [
-        []
-      ],
+      "args": [[]],
       "expected": []
     }
   ],
   [
     {
       "description": "Create a department field",
-      "args": [
-        "department",
-        "Sales"
-      ],
+      "args": ["department", "Sales"],
       "expected": {
         "department": "Sales"
       }
     },
     {
       "description": "Create a field with a different name",
-      "args": [
-        "city",
-        "Riverton"
-      ],
+      "args": ["city", "Riverton"],
       "expected": {
         "city": "Riverton"
       }
     },
     {
       "description": "Create a field with an empty value",
-      "args": [
-        "note",
-        ""
-      ],
+      "args": ["note", ""],
       "expected": {
         "note": ""
       }
@@ -140,10 +126,7 @@
           }
         ]
       ],
-      "expected": [
-        "ava@example.test",
-        "mia@example.test"
-      ]
+      "expected": ["ava@example.test", "mia@example.test"]
     },
     {
       "description": "All users are verified",
@@ -155,15 +138,11 @@
           }
         ]
       ],
-      "expected": [
-        "noah@example.test"
-      ]
+      "expected": ["noah@example.test"]
     },
     {
       "description": "Empty user array",
-      "args": [
-        []
-      ],
+      "args": [[]],
       "expected": []
     }
   ]
