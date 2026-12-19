@@ -1,0 +1,170 @@
+[
+  [
+    {
+      "description": "A mix of active and inactive products",
+      "args": [
+        [
+          {
+            "name": "Notebook",
+            "status": "active"
+          },
+          {
+            "name": "Pen",
+            "status": "inactive"
+          },
+          {
+            "name": "Folder",
+            "status": "active"
+          }
+        ]
+      ],
+      "expected": [
+        "Notebook",
+        "Folder"
+      ]
+    },
+    {
+      "description": "No products are active",
+      "args": [
+        [
+          {
+            "name": "Stapler",
+            "status": "inactive"
+          }
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "description": "Empty product array",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  [
+    {
+      "description": "Create a department field",
+      "args": [
+        "department",
+        "Sales"
+      ],
+      "expected": {
+        "department": "Sales"
+      }
+    },
+    {
+      "description": "Create a field with a different name",
+      "args": [
+        "city",
+        "Riverton"
+      ],
+      "expected": {
+        "city": "Riverton"
+      }
+    },
+    {
+      "description": "Create a field with an empty value",
+      "args": [
+        "note",
+        ""
+      ],
+      "expected": {
+        "note": ""
+      }
+    }
+  ],
+  [
+    {
+      "description": "Change the quantity of a product",
+      "args": [
+        {
+          "name": "Notebook",
+          "quantity": 5
+        },
+        8
+      ],
+      "expected": {
+        "name": "Notebook",
+        "quantity": 8
+      }
+    },
+    {
+      "description": "Preserve an additional property",
+      "args": [
+        {
+          "name": "Pen",
+          "quantity": 10,
+          "category": "Office"
+        },
+        3
+      ],
+      "expected": {
+        "name": "Pen",
+        "quantity": 3,
+        "category": "Office"
+      }
+    },
+    {
+      "description": "Set the quantity to zero",
+      "args": [
+        {
+          "name": "Folder",
+          "quantity": 2
+        },
+        0
+      ],
+      "expected": {
+        "name": "Folder",
+        "quantity": 0
+      }
+    }
+  ],
+  [
+    {
+      "description": "A mix of verified and unverified users",
+      "args": [
+        [
+          {
+            "email": "ava@example.test",
+            "verified": true
+          },
+          {
+            "email": "leo@example.test",
+            "verified": false
+          },
+          {
+            "email": "mia@example.test",
+            "verified": true
+          }
+        ]
+      ],
+      "expected": [
+        "ava@example.test",
+        "mia@example.test"
+      ]
+    },
+    {
+      "description": "All users are verified",
+      "args": [
+        [
+          {
+            "email": "noah@example.test",
+            "verified": true
+          }
+        ]
+      ],
+      "expected": [
+        "noah@example.test"
+      ]
+    },
+    {
+      "description": "Empty user array",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ]
+]
