@@ -1,0 +1,154 @@
+[
+  [
+    {
+      "description": "Find a matching invoice",
+      "args": [
+        [
+          {
+            "id": "inv-1",
+            "amount": 25
+          },
+          {
+            "id": "inv-2",
+            "amount": 40
+          }
+        ],
+        "inv-2"
+      ],
+      "expected": {
+        "id": "inv-2",
+        "amount": 40
+      }
+    },
+    {
+      "description": "No invoice matches",
+      "args": [
+        [
+          {
+            "id": "inv-1",
+            "amount": 25
+          }
+        ],
+        "inv-3"
+      ],
+      "expected": null
+    },
+    {
+      "description": "The invoice array is empty",
+      "args": [
+        [],
+        "inv-1"
+      ],
+      "expected": null
+    }
+  ],
+  [
+    {
+      "description": "Add several amounts",
+      "args": [
+        [
+          {
+            "amount": 15
+          },
+          {
+            "amount": 30
+          },
+          {
+            "amount": 5
+          }
+        ]
+      ],
+      "expected": 50
+    },
+    {
+      "description": "Total a single transaction",
+      "args": [
+        [
+          {
+            "amount": 12
+          }
+        ]
+      ],
+      "expected": 12
+    },
+    {
+      "description": "The transaction array is empty",
+      "args": [
+        []
+      ],
+      "expected": 0
+    }
+  ],
+  [
+    {
+      "description": "Read a field from a response",
+      "args": [
+        {
+          "name": "Mira",
+          "city": "Linden"
+        },
+        "city"
+      ],
+      "expected": "Linden"
+    },
+    {
+      "description": "Return an empty string when it is the field value",
+      "args": [
+        {
+          "nickname": ""
+        },
+        "nickname"
+      ],
+      "expected": ""
+    },
+    {
+      "description": "The response object is empty",
+      "args": [
+        {},
+        "name"
+      ],
+      "expected": null
+    }
+  ],
+  [
+    {
+      "description": "Total quantities across products",
+      "args": [
+        [
+          {
+            "product": "Notebook",
+            "quantity": 8
+          },
+          {
+            "product": "Pen",
+            "quantity": 12
+          }
+        ]
+      ],
+      "expected": 20
+    },
+    {
+      "description": "Include a product with no stock",
+      "args": [
+        [
+          {
+            "product": "Folder",
+            "quantity": 0
+          },
+          {
+            "product": "Marker",
+            "quantity": 3
+          }
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "description": "The inventory is empty",
+      "args": [
+        []
+      ],
+      "expected": 0
+    }
+  ]
+]
