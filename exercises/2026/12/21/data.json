@@ -1,0 +1,164 @@
+[
+  [
+    {
+      "description": "The required permission is present.",
+      "args": [
+        [
+          "read",
+          "edit"
+        ],
+        "edit"
+      ],
+      "expected": true
+    },
+    {
+      "description": "The required permission is absent.",
+      "args": [
+        [
+          "read",
+          "export"
+        ],
+        "delete"
+      ],
+      "expected": false
+    },
+    {
+      "description": "The permission list is empty.",
+      "args": [
+        [],
+        "read"
+      ],
+      "expected": false
+    }
+  ],
+  [
+    {
+      "description": "Multiple employees match.",
+      "args": [
+        [
+          {
+            "name": "Mira",
+            "department": "Sales"
+          },
+          {
+            "name": "Oren",
+            "department": "Support"
+          },
+          {
+            "name": "Lena",
+            "department": "Sales"
+          }
+        ],
+        "Sales"
+      ],
+      "expected": 2
+    },
+    {
+      "description": "No employees match.",
+      "args": [
+        [
+          {
+            "name": "Tavi",
+            "department": "Finance"
+          }
+        ],
+        "Support"
+      ],
+      "expected": 0
+    },
+    {
+      "description": "The employee list is empty.",
+      "args": [
+        [],
+        "Sales"
+      ],
+      "expected": 0
+    }
+  ],
+  [
+    {
+      "description": "Read a city from a user record.",
+      "args": [
+        {
+          "name": "Nia",
+          "address": {
+            "city": "Dunmere"
+          }
+        }
+      ],
+      "expected": "Dunmere"
+    },
+    {
+      "description": "Read a different city.",
+      "args": [
+        {
+          "name": "Ari",
+          "address": {
+            "city": "Westhaven",
+            "postalCode": "48210"
+          }
+        }
+      ],
+      "expected": "Westhaven"
+    },
+    {
+      "description": "The city is an empty string.",
+      "args": [
+        {
+          "name": "Sol",
+          "address": {
+            "city": ""
+          }
+        }
+      ],
+      "expected": ""
+    }
+  ],
+  [
+    {
+      "description": "Return names from the matching department.",
+      "args": [
+        [
+          {
+            "name": "Mira",
+            "department": "Sales"
+          },
+          {
+            "name": "Oren",
+            "department": "Support"
+          },
+          {
+            "name": "Lena",
+            "department": "Sales"
+          }
+        ],
+        "Sales"
+      ],
+      "expected": [
+        "Mira",
+        "Lena"
+      ]
+    },
+    {
+      "description": "No employees match.",
+      "args": [
+        [
+          {
+            "name": "Tavi",
+            "department": "Finance"
+          }
+        ],
+        "Support"
+      ],
+      "expected": []
+    },
+    {
+      "description": "The employee list is empty.",
+      "args": [
+        [],
+        "Sales"
+      ],
+      "expected": []
+    }
+  ]
+]
