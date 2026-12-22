@@ -1,0 +1,175 @@
+[
+  [
+    {
+      "description": "Find a matching ticket",
+      "args": [
+        [
+          {
+            "id": 101,
+            "subject": "Login issue"
+          },
+          {
+            "id": 102,
+            "subject": "Update profile"
+          }
+        ],
+        102
+      ],
+      "expected": {
+        "id": 102,
+        "subject": "Update profile"
+      }
+    },
+    {
+      "description": "No ticket matches",
+      "args": [
+        [
+          {
+            "id": 101,
+            "subject": "Login issue"
+          }
+        ],
+        103
+      ],
+      "expected": null
+    },
+    {
+      "description": "Search an empty list",
+      "args": [
+        [],
+        101
+      ],
+      "expected": null
+    }
+  ],
+  [
+    {
+      "description": "Count repeated categories",
+      "args": [
+        [
+          "office",
+          "hardware",
+          "office"
+        ]
+      ],
+      "expected": {
+        "office": 2,
+        "hardware": 1
+      }
+    },
+    {
+      "description": "Count one category",
+      "args": [
+        [
+          "books"
+        ]
+      ],
+      "expected": {
+        "books": 1
+      }
+    },
+    {
+      "description": "Count an empty list",
+      "args": [
+        []
+      ],
+      "expected": {}
+    }
+  ],
+  [
+    {
+      "description": "Update a pending shipment",
+      "args": [
+        {
+          "id": 12,
+          "status": "pending"
+        },
+        "shipped"
+      ],
+      "expected": {
+        "id": 12,
+        "status": "shipped"
+      }
+    },
+    {
+      "description": "Preserve other shipment properties",
+      "args": [
+        {
+          "id": 15,
+          "status": "shipped",
+          "carrier": "Parcel Co"
+        },
+        "delivered"
+      ],
+      "expected": {
+        "id": 15,
+        "status": "delivered",
+        "carrier": "Parcel Co"
+      }
+    },
+    {
+      "description": "Set the status to its existing value",
+      "args": [
+        {
+          "id": 18,
+          "status": "pending"
+        },
+        "pending"
+      ],
+      "expected": {
+        "id": 18,
+        "status": "pending"
+      }
+    }
+  ],
+  [
+    {
+      "description": "Count multiple statuses",
+      "args": [
+        [
+          {
+            "id": 1,
+            "status": "new"
+          },
+          {
+            "id": 2,
+            "status": "reviewed"
+          },
+          {
+            "id": 3,
+            "status": "new"
+          }
+        ]
+      ],
+      "expected": {
+        "new": 2,
+        "reviewed": 1
+      }
+    },
+    {
+      "description": "Count submissions with one status",
+      "args": [
+        [
+          {
+            "id": 4,
+            "status": "approved"
+          },
+          {
+            "id": 5,
+            "status": "approved"
+          }
+        ]
+      ],
+      "expected": {
+        "approved": 2
+      }
+    },
+    {
+      "description": "Count an empty list",
+      "args": [
+        []
+      ],
+      "expected": {}
+    }
+  ]
+]
