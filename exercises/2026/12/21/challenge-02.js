@@ -1,6 +1,5 @@
 // See README.md for challenge requirements.
 
 export function countEmployeesInDepartment(employees, department) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  return employees.filter((emp) => emp.department === department).length;
 }
