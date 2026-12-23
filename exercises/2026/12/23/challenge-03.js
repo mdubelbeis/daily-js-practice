@@ -1,6 +1,5 @@
 // See README.md for challenge requirements.
 
 export function totalPackageWeight(packages) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  return packages.reduce((acc, curr) => acc + curr.weight, 0);
 }

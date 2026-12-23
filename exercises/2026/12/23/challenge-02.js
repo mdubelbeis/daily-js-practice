@@ -1,6 +1,5 @@
 // See README.md for challenge requirements.
 
 export function findAccount(accounts, accountId) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  return accounts.find((account) => account.id == accountId) ?? null;
 }
