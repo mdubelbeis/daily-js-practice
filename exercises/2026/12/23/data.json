@@ -1,0 +1,157 @@
+[
+  [
+    {
+      "description": "Create a theme setting",
+      "args": [
+        "theme",
+        "dark"
+      ],
+      "expected": {
+        "theme": "dark"
+      }
+    },
+    {
+      "description": "Create a language setting",
+      "args": [
+        "language",
+        "en"
+      ],
+      "expected": {
+        "language": "en"
+      }
+    },
+    {
+      "description": "Allow an empty setting value",
+      "args": [
+        "signature",
+        ""
+      ],
+      "expected": {
+        "signature": ""
+      }
+    }
+  ],
+  [
+    {
+      "description": "Find the second account",
+      "args": [
+        [
+          {
+            "id": 1,
+            "name": "Mira"
+          },
+          {
+            "id": 2,
+            "name": "Theo"
+          }
+        ],
+        2
+      ],
+      "expected": {
+        "id": 2,
+        "name": "Theo"
+      }
+    },
+    {
+      "description": "Return null for an unknown ID",
+      "args": [
+        [
+          {
+            "id": 7,
+            "name": "Ari"
+          }
+        ],
+        8
+      ],
+      "expected": null
+    },
+    {
+      "description": "Handle an empty account array",
+      "args": [
+        [],
+        1
+      ],
+      "expected": null
+    }
+  ],
+  [
+    {
+      "description": "Add weights from several packages",
+      "args": [
+        [
+          {
+            "weight": 3
+          },
+          {
+            "weight": 5
+          },
+          {
+            "weight": 2
+          }
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "description": "Total one package",
+      "args": [
+        [
+          {
+            "weight": 7
+          }
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "description": "Total an empty collection",
+      "args": [
+        []
+      ],
+      "expected": 0
+    }
+  ],
+  [
+    {
+      "description": "Find a matching bin",
+      "args": [
+        [
+          {
+            "code": "A1",
+            "quantity": 4
+          },
+          {
+            "code": "B2",
+            "quantity": 9
+          }
+        ],
+        "B2"
+      ],
+      "expected": {
+        "code": "B2",
+        "quantity": 9
+      }
+    },
+    {
+      "description": "Return null for a missing code",
+      "args": [
+        [
+          {
+            "code": "C3",
+            "quantity": 2
+          }
+        ],
+        "D4"
+      ],
+      "expected": null
+    },
+    {
+      "description": "Handle an empty bin array",
+      "args": [
+        [],
+        "A1"
+      ],
+      "expected": null
+    }
+  ]
+]
