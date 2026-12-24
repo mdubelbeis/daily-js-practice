@@ -1,6 +1,5 @@
 // See README.md for challenge requirements.
 
 export function countUnreadMessages(messages) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  return messages.filter((msg) => !msg.read).length;
 }
