@@ -1,0 +1,164 @@
+[
+  [
+    {
+      "description": "Find a matching asset",
+      "args": [
+        [
+          {
+            "id": 1,
+            "name": "Laptop"
+          },
+          {
+            "id": 2,
+            "name": "Monitor"
+          }
+        ],
+        2
+      ],
+      "expected": {
+        "id": 2,
+        "name": "Monitor"
+      }
+    },
+    {
+      "description": "No asset has the requested ID",
+      "args": [
+        [
+          {
+            "id": 3,
+            "name": "Keyboard"
+          }
+        ],
+        4
+      ],
+      "expected": null
+    },
+    {
+      "description": "Search an empty array",
+      "args": [
+        [],
+        1
+      ],
+      "expected": null
+    }
+  ],
+  [
+    {
+      "description": "Sum several entries",
+      "args": [
+        [
+          {
+            "hours": 2
+          },
+          {
+            "hours": 3
+          },
+          {
+            "hours": 1
+          }
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "description": "Sum a single entry",
+      "args": [
+        [
+          {
+            "hours": 4
+          }
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "description": "Sum an empty array",
+      "args": [
+        []
+      ],
+      "expected": 0
+    }
+  ],
+  [
+    {
+      "description": "Add a field to a profile",
+      "args": [
+        {
+          "name": "Mira"
+        },
+        "city",
+        "Oslo"
+      ],
+      "expected": {
+        "name": "Mira",
+        "city": "Oslo"
+      }
+    },
+    {
+      "description": "Update an existing field",
+      "args": [
+        {
+          "name": "Dev",
+          "team": "Sales"
+        },
+        "team",
+        "Support"
+      ],
+      "expected": {
+        "name": "Dev",
+        "team": "Support"
+      }
+    },
+    {
+      "description": "Add a field to an empty profile",
+      "args": [
+        {},
+        "active",
+        true
+      ],
+      "expected": {
+        "active": true
+      }
+    }
+  ],
+  [
+    {
+      "description": "Count matching tasks",
+      "args": [
+        [
+          {
+            "status": "open"
+          },
+          {
+            "status": "done"
+          },
+          {
+            "status": "open"
+          }
+        ],
+        "open"
+      ],
+      "expected": 2
+    },
+    {
+      "description": "No tasks match",
+      "args": [
+        [
+          {
+            "status": "done"
+          }
+        ],
+        "open"
+      ],
+      "expected": 0
+    },
+    {
+      "description": "Count an empty array",
+      "args": [
+        [],
+        "done"
+      ],
+      "expected": 0
+    }
+  ]
+]
