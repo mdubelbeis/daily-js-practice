@@ -1,0 +1,133 @@
+[
+  [
+    {
+      "description": "A code longer than three characters",
+      "args": [
+        "PEN-42"
+      ],
+      "expected": "PEN"
+    },
+    {
+      "description": "A short code",
+      "args": [
+        "AB"
+      ],
+      "expected": "AB"
+    },
+    {
+      "description": "An empty code",
+      "args": [
+        ""
+      ],
+      "expected": ""
+    }
+  ],
+  [
+    {
+      "description": "Prices in mixed order",
+      "args": [
+        [
+          25,
+          3,
+          12
+        ]
+      ],
+      "expected": [
+        3,
+        12,
+        25
+      ]
+    },
+    {
+      "description": "Prices with a duplicate",
+      "args": [
+        [
+          8,
+          2,
+          8
+        ]
+      ],
+      "expected": [
+        2,
+        8,
+        8
+      ]
+    },
+    {
+      "description": "No prices",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  [
+    {
+      "description": "A published, unarchived document",
+      "args": [
+        {
+          "published": true,
+          "archived": false
+        }
+      ],
+      "expected": true
+    },
+    {
+      "description": "A published, archived document",
+      "args": [
+        {
+          "published": true,
+          "archived": true
+        }
+      ],
+      "expected": false
+    },
+    {
+      "description": "An unpublished, unarchived document",
+      "args": [
+        {
+          "published": false,
+          "archived": false
+        }
+      ],
+      "expected": false
+    }
+  ],
+  [
+    {
+      "description": "A repeated tag",
+      "args": [
+        [
+          "office",
+          "paper",
+          "office"
+        ]
+      ],
+      "expected": [
+        "office",
+        "paper"
+      ]
+    },
+    {
+      "description": "Tags with different capitalization",
+      "args": [
+        [
+          "Sale",
+          "sale",
+          "Sale"
+        ]
+      ],
+      "expected": [
+        "Sale",
+        "sale"
+      ]
+    },
+    {
+      "description": "No tags",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ]
+]
