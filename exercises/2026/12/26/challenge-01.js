@@ -1,6 +1,5 @@
 // See README.md for challenge requirements.
 
 export function getProductPrefix(productCode) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  return productCode.length >= 3 ? productCode.slice(0, 3) : productCode;
 }

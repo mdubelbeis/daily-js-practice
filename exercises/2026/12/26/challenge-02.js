@@ -1,6 +1,5 @@
 // See README.md for challenge requirements.
 
 export function sortPrices(prices) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  return [...prices].sort((a, b) => a - b);
 }
