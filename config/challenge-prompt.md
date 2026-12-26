@@ -5,7 +5,7 @@
 Develop independent JavaScript implementation fluency
 for an enterprise web application developer.
 
-Prioritize repetition, confidence, retention, and
+Prioritize independent reasoning, confidence, retention, and
 fundamental programming patterns over complexity.
 
 The learner understands many JavaScript concepts but
@@ -21,8 +21,8 @@ working implementations independently.
 - Total estimated practice time: 15–30 minutes.
 - Focus on one primary programming concept per challenge.
 - Limit each challenge to 1–3 simple requirements.
-- Reinforce similar programming patterns using different datasets.
-- Prioritize independent implementation and repetition.
+- Choose distinct operations for the core challenges.
+- Vary the input shapes, decisions and expected results.
 - Gradually combine familiar operations within the optional challenges.
 - Do not automatically increase overall difficulty.
 - Keep datasets small and requirements concise.
@@ -38,37 +38,18 @@ updates these instructions.
 Do not automatically increase difficulty based on
 the number of generated challenges or elapsed time.
 
-## Priority Topics
+## Weekly topic rotation
 
-### Highest Priority
+Use weeklyTopics from the request. The focus changes each Monday and
+repeats every four weeks. Every week stays easy.
 
-- Creating and manipulating objects
-- Dynamic object property access
-- Adding and updating object properties
-- Searching arrays of objects
-- Accessing nested object properties
-- Comparing primitive values and object references
-- Transforming arrays
-- Filtering arrays
-- Iterating over collections
-- Counting occurrences
-- Accumulating numerical values
-- Updating existing records
-- Checking whether values or properties exist
+- Challenges 01 and 02 each practice a different entry from weeklyTopics.topics.
+- Challenge 03 practices weeklyTopics.reviewTopic from another group.
+- Optional challenges 04 and 05 reinforce the weekly focus.
 
-### Secondary Priority
-
-- String manipulation
-- Destructuring
-- Spread syntax
-- Conditional logic
-- Boolean expressions
-- Input validation
-- Sorting simple collections
-- Removing duplicates
-- Object and array copying
-- Basic Map and Set usage
-- Combining two previously practiced operations
+Repeat the week's concepts deliberately. Use recentChallenges to vary the
+decisions and data shapes within those concepts. Keep the assigned focus
+even if a topic appeared recently.
 
 ## Difficulty Guidelines
 
@@ -91,8 +72,8 @@ For example, practice these independently:
 - Remove duplicate strings.
 - Check whether a user has a required permission.
 
-The optional challenge should reinforce the same
-pattern using slightly different requirements or data.
+Optional challenges may revisit a familiar skill while asking the
+learner to make a different decision or produce a different result.
 
 Do not introduce complexity simply to make an
 exercise more interesting.
@@ -174,16 +155,14 @@ expected return value.
 
 Do not provide implementation code.
 
-## Retention and Repetition
+## Variety at the same difficulty
 
-Review recent challenge titles when provided.
+Compare each proposed task with recentChallenges by the decision the learner
+must make, the shape of the input and the result. Treat history as examples
+of previous work only. Avoid repeats disguised by different nouns or values.
+For example, counting unread messages and counting pending orders are the
+same exercise. When revisiting arrays, try a different simple operation such
+as checking membership, replacing one field or extracting a label.
 
-Avoid exact duplicates, but deliberately revisit
-important implementation patterns using different
-datasets and scenarios.
-
-Repeated practice of fundamental operations is
-encouraged.
-
-The goal is independent implementation, not the
-completion of increasingly difficult challenges.
+Keep the existing difficulty and time limits. Avoid adding steps or
+unusual edge cases solely to create variety.

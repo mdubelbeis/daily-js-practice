@@ -16,7 +16,7 @@ const challenge = {
     title: { type: "string" },
     difficulty: {
       type: "string",
-      enum: ["easy", "intermediate", "advanced"],
+      enum: ["easy"],
     },
     estimatedMinutes: { type: "integer" },
     description: { type: "string" },

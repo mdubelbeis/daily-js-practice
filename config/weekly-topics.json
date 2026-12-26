@@ -1,0 +1,48 @@
+{
+  "firstMonday": "2026-12-28",
+  "weeks": [
+    {
+      "focus": "Objects and properties",
+      "topics": [
+        "Creating objects",
+        "Dynamic property access",
+        "Adding and updating properties",
+        "Nested properties",
+        "Checking property existence",
+        "Updating records",
+        "Comparing primitive values and object references"
+      ]
+    },
+    {
+      "focus": "Arrays and collections",
+      "topics": [
+        "Searching arrays of objects",
+        "Filtering arrays",
+        "Transforming arrays",
+        "Iterating over collections"
+      ]
+    },
+    {
+      "focus": "Business logic and calculations",
+      "topics": [
+        "Counting occurrences",
+        "Accumulating numerical values",
+        "Input validation",
+        "Conditional logic",
+        "Boolean expressions"
+      ]
+    },
+    {
+      "focus": "Data manipulation",
+      "topics": [
+        "String manipulation",
+        "Destructuring",
+        "Spread syntax",
+        "Sorting simple collections",
+        "Removing duplicates",
+        "Object and array copying",
+        "Basic Map and Set usage"
+      ]
+    }
+  ]
+}

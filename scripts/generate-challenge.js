@@ -9,6 +9,7 @@ import {
 import { join, dirname } from "node:path";
 import { Script } from "node:vm";
 import { challengeSchema } from "./challenge-schema.js";
+import { getWeeklyTopics } from "./weekly-topics.js";
 
 const TIME_ZONE = "America/Chicago";
 const MODEL = process.env.OPENAI_MODEL ?? "gpt-5-mini";
@@ -38,22 +39,43 @@ function validateDate(date) {
   }
 }
 
-function getRecentChallenges() {
+function readHistory(file) {
+  const challenges = [];
+  let current;
+  let inRequirements = false;
+  for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
+    const heading = line.match(/^## Challenge \d+ [—–-] (.+)$/);
+    if (heading) {
+      current = { title: heading[1], requirements: [] };
+      challenges.push(current);
+      inRequirements = false;
+    } else if (line.startsWith("## ")) {
+      current = undefined;
+    } else if (current && line.startsWith("### ")) {
+      inRequirements = line === "### Requirements";
+    } else if (current && inRequirements && line.startsWith("- ")) {
+      current.requirements.push(line.slice(2));
+    } else if (line.trim()) {
+      inRequirements = false;
+    }
+  }
+  return challenges;
+}
+
+function getRecentChallenges(date) {
   if (!existsSync(EXERCISES_DIR)) {
     return [];
   }
 
+  const before = date.replaceAll("-", "/");
   return readdirSync(EXERCISES_DIR, {
     recursive: true,
   })
     .filter((file) => /^\d{4}\/\d{2}\/\d{2}\/README\.md$/.test(file))
+    .filter((file) => file < before)
     .sort()
     .slice(-14)
-    .flatMap((file) =>
-      readFileSync(join(EXERCISES_DIR, file), "utf8")
-        .split("\n")
-        .filter((line) => line.startsWith("## ")),
-    );
+    .flatMap((file) => readHistory(join(EXERCISES_DIR, file)));
 }
 
 async function requestChallenges(date) {
@@ -65,7 +87,7 @@ async function requestChallenges(date) {
 
   const prompt = readFileSync("config/challenge-prompt.md", "utf8");
 
-  const recentChallenges = getRecentChallenges();
+  const recentChallenges = getRecentChallenges(date);
 
   const response = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
@@ -82,6 +104,7 @@ async function requestChallenges(date) {
       },
       input: JSON.stringify({
         date,
+        weeklyTopics: getWeeklyTopics(date),
         recentChallenges,
       }),
       store: false,
@@ -122,6 +145,10 @@ async function requestChallenges(date) {
 }
 
 function validateChallenge(challenge) {
+  if (challenge.difficulty !== "easy") {
+    throw new Error("Expected easy difficulty for every challenge.");
+  }
+
   const identifiers = [challenge.functionName, ...challenge.parameters];
 
   for (const identifier of identifiers) {
