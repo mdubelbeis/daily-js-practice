@@ -1,0 +1,168 @@
+[
+  [
+    {
+      "description": "A code with multiple hyphens",
+      "args": [
+        "desk-lamp-blue"
+      ],
+      "expected": "desk lamp blue"
+    },
+    {
+      "description": "A code without hyphens",
+      "args": [
+        "notebook"
+      ],
+      "expected": "notebook"
+    },
+    {
+      "description": "An empty code",
+      "args": [
+        ""
+      ],
+      "expected": ""
+    }
+  ],
+  [
+    {
+      "description": "An employee with additional information",
+      "args": [
+        {
+          "name": "Mira",
+          "department": "Support",
+          "id": "e1"
+        }
+      ],
+      "expected": [
+        "Mira",
+        "Support"
+      ]
+    },
+    {
+      "description": "An employee in another department",
+      "args": [
+        {
+          "name": "Jon",
+          "department": "Finance"
+        }
+      ],
+      "expected": [
+        "Jon",
+        "Finance"
+      ]
+    },
+    {
+      "description": "An employee with an empty department",
+      "args": [
+        {
+          "name": "Ari",
+          "department": ""
+        }
+      ],
+      "expected": [
+        "Ari",
+        ""
+      ]
+    }
+  ],
+  [
+    {
+      "description": "All packages are within the limit, including one at the limit",
+      "args": [
+        [
+          2,
+          5,
+          3
+        ],
+        5
+      ],
+      "expected": true
+    },
+    {
+      "description": "One package exceeds the limit",
+      "args": [
+        [
+          2,
+          6,
+          3
+        ],
+        5
+      ],
+      "expected": false
+    },
+    {
+      "description": "There are no packages",
+      "args": [
+        [],
+        5
+      ],
+      "expected": true
+    }
+  ],
+  [
+    {
+      "description": "Items arrive in mixed quantity order",
+      "args": [
+        [
+          {
+            "name": "Pens",
+            "quantity": 4
+          },
+          {
+            "name": "Folders",
+            "quantity": 9
+          },
+          {
+            "name": "Pads",
+            "quantity": 2
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "name": "Folders",
+          "quantity": 9
+        },
+        {
+          "name": "Pens",
+          "quantity": 4
+        },
+        {
+          "name": "Pads",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "description": "Items are already in descending order",
+      "args": [
+        [
+          {
+            "name": "Labels",
+            "quantity": 7
+          },
+          {
+            "name": "Tape",
+            "quantity": 1
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "name": "Labels",
+          "quantity": 7
+        },
+        {
+          "name": "Tape",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "description": "The inventory is empty",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ]
+]
