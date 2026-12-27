@@ -1,6 +1,5 @@
 // See README.md for challenge requirements.
 
 export function formatProductCode(code) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  return code.replaceAll("-", " ");
 }
