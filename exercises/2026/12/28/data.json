@@ -1,0 +1,172 @@
+[
+  [
+    {
+      "description": "Create a summary for an employee in operations",
+      "args": [
+        "Mira",
+        "Operations"
+      ],
+      "expected": {
+        "name": "Mira",
+        "department": "Operations"
+      }
+    },
+    {
+      "description": "Create a summary for an employee in finance",
+      "args": [
+        "Oren",
+        "Finance"
+      ],
+      "expected": {
+        "name": "Oren",
+        "department": "Finance"
+      }
+    },
+    {
+      "description": "Preserve an empty department",
+      "args": [
+        "Tavi",
+        ""
+      ],
+      "expected": {
+        "name": "Tavi",
+        "department": ""
+      }
+    }
+  ],
+  [
+    {
+      "description": "The requested field is present",
+      "args": [
+        {
+          "email": "mira@example.com",
+          "name": "Mira"
+        },
+        "email"
+      ],
+      "expected": true
+    },
+    {
+      "description": "A field with a null value is present",
+      "args": [
+        {
+          "phone": null
+        },
+        "phone"
+      ],
+      "expected": true
+    },
+    {
+      "description": "An empty response has no fields",
+      "args": [
+        {},
+        "name"
+      ],
+      "expected": false
+    }
+  ],
+  [
+    {
+      "description": "Return the first product below the limit",
+      "args": [
+        [
+          {
+            "name": "Pens",
+            "quantity": 8
+          },
+          {
+            "name": "Folders",
+            "quantity": 2
+          },
+          {
+            "name": "Labels",
+            "quantity": 1
+          }
+        ],
+        5
+      ],
+      "expected": "Folders"
+    },
+    {
+      "description": "A quantity equal to the limit does not qualify",
+      "args": [
+        [
+          {
+            "name": "Paper",
+            "quantity": 5
+          },
+          {
+            "name": "Tape",
+            "quantity": 6
+          }
+        ],
+        5
+      ],
+      "expected": null
+    },
+    {
+      "description": "An empty product list has no match",
+      "args": [
+        [],
+        3
+      ],
+      "expected": null
+    }
+  ],
+  [
+    {
+      "description": "Update the city while preserving other properties",
+      "args": [
+        {
+          "id": "D1",
+          "address": {
+            "city": "Alder",
+            "street": "Oak Lane"
+          }
+        },
+        "Birch"
+      ],
+      "expected": {
+        "id": "D1",
+        "address": {
+          "city": "Birch",
+          "street": "Oak Lane"
+        }
+      }
+    },
+    {
+      "description": "Update a delivery with a minimal address",
+      "args": [
+        {
+          "address": {
+            "city": "Cedar"
+          }
+        },
+        "Dover"
+      ],
+      "expected": {
+        "address": {
+          "city": "Dover"
+        }
+      }
+    },
+    {
+      "description": "Preserve an empty new city",
+      "args": [
+        {
+          "address": {
+            "city": "Elm",
+            "postalCode": "12345"
+          }
+        },
+        ""
+      ],
+      "expected": {
+        "address": {
+          "city": "",
+          "postalCode": "12345"
+        }
+      }
+    }
+  ]
+]
