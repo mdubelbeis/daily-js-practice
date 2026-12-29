@@ -1,6 +1,12 @@
 // See README.md for challenge requirements.
 
 export function extractContactDetails(employee) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  const {
+    contact: { email, phone },
+  } = employee;
+
+  return {
+    email,
+    phone,
+  };
 }
