@@ -1,0 +1,160 @@
+[
+  [
+    {
+      "description": "Product in stock",
+      "args": [
+        "Notebook",
+        8
+      ],
+      "expected": {
+        "name": "Notebook",
+        "inStock": true
+      }
+    },
+    {
+      "description": "Product out of stock",
+      "args": [
+        "Pencil",
+        0
+      ],
+      "expected": {
+        "name": "Pencil",
+        "inStock": false
+      }
+    },
+    {
+      "description": "One item in stock",
+      "args": [
+        "Folder",
+        1
+      ],
+      "expected": {
+        "name": "Folder",
+        "inStock": true
+      }
+    }
+  ],
+  [
+    {
+      "description": "Selected values match",
+      "args": [
+        {
+          "primary": "blue",
+          "secondary": "blue"
+        },
+        "primary",
+        "secondary"
+      ],
+      "expected": true
+    },
+    {
+      "description": "Selected values differ",
+      "args": [
+        {
+          "primary": "blue",
+          "secondary": "green"
+        },
+        "primary",
+        "secondary"
+      ],
+      "expected": false
+    },
+    {
+      "description": "Both names select the same property",
+      "args": [
+        {
+          "theme": "light"
+        },
+        "theme",
+        "theme"
+      ],
+      "expected": true
+    }
+  ],
+  [
+    {
+      "description": "Some prices are below the limit",
+      "args": [
+        [
+          12,
+          5,
+          20,
+          8
+        ],
+        10
+      ],
+      "expected": [
+        5,
+        8
+      ]
+    },
+    {
+      "description": "A price equal to the limit is excluded",
+      "args": [
+        [
+          10,
+          11
+        ],
+        10
+      ],
+      "expected": []
+    },
+    {
+      "description": "Empty price list",
+      "args": [
+        [],
+        10
+      ],
+      "expected": []
+    }
+  ],
+  [
+    {
+      "description": "Contact with an email and phone",
+      "args": [
+        {
+          "name": "Mira",
+          "contact": {
+            "email": "mira@example.com",
+            "phone": "555-0101"
+          }
+        }
+      ],
+      "expected": {
+        "email": "mira@example.com",
+        "phone": "555-0101"
+      }
+    },
+    {
+      "description": "Extra contact properties are excluded",
+      "args": [
+        {
+          "contact": {
+            "email": "leo@example.com",
+            "phone": "555-0102",
+            "extension": "42"
+          }
+        }
+      ],
+      "expected": {
+        "email": "leo@example.com",
+        "phone": "555-0102"
+      }
+    },
+    {
+      "description": "Contact with empty strings",
+      "args": [
+        {
+          "contact": {
+            "email": "",
+            "phone": ""
+          }
+        }
+      ],
+      "expected": {
+        "email": "",
+        "phone": ""
+      }
+    }
+  ]
+]
