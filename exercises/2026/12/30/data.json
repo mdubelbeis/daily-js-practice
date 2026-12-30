@@ -1,0 +1,152 @@
+[
+  [
+    {
+      "description": "Create a record for a user.",
+      "args": [
+        "Mira",
+        "mira@example.test"
+      ],
+      "expected": {
+        "name": "Mira",
+        "contact": {
+          "email": "mira@example.test"
+        }
+      }
+    },
+    {
+      "description": "Create a record with different details.",
+      "args": [
+        "Leo",
+        "leo@example.test"
+      ],
+      "expected": {
+        "name": "Leo",
+        "contact": {
+          "email": "leo@example.test"
+        }
+      }
+    },
+    {
+      "description": "Keep an empty email string.",
+      "args": [
+        "Ari",
+        ""
+      ],
+      "expected": {
+        "name": "Ari",
+        "contact": {
+          "email": ""
+        }
+      }
+    }
+  ],
+  [
+    {
+      "description": "The second field is missing.",
+      "args": [
+        {
+          "name": "Nia"
+        },
+        "name",
+        "email"
+      ],
+      "expected": "email"
+    },
+    {
+      "description": "Both fields are present, including one with a null value.",
+      "args": [
+        {
+          "name": "Nia",
+          "email": null
+        },
+        "name",
+        "email"
+      ],
+      "expected": null
+    },
+    {
+      "description": "Both fields are missing.",
+      "args": [
+        {},
+        "name",
+        "email"
+      ],
+      "expected": "name"
+    }
+  ],
+  [
+    {
+      "description": "Subtract several expenses.",
+      "args": [
+        100,
+        [
+          20,
+          15,
+          10
+        ]
+      ],
+      "expected": 55
+    },
+    {
+      "description": "Expenses can exceed the starting budget.",
+      "args": [
+        30,
+        [
+          25,
+          10
+        ]
+      ],
+      "expected": -5
+    },
+    {
+      "description": "No expenses leave the budget unchanged.",
+      "args": [
+        80,
+        []
+      ],
+      "expected": 80
+    }
+  ],
+  [
+    {
+      "description": "Matching IDs with different names.",
+      "args": [
+        {
+          "id": "a1",
+          "name": "Mira"
+        },
+        {
+          "id": "a1",
+          "name": "Leo"
+        }
+      ],
+      "expected": true
+    },
+    {
+      "description": "Different IDs with the same name.",
+      "args": [
+        {
+          "id": "a1",
+          "name": "Mira"
+        },
+        {
+          "id": "a2",
+          "name": "Mira"
+        }
+      ],
+      "expected": false
+    },
+    {
+      "description": "Two empty IDs match.",
+      "args": [
+        {
+          "id": ""
+        },
+        {
+          "id": ""
+        }
+      ],
+      "expected": true
+    }
+  ]
+]
