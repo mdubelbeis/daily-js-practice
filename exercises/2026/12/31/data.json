@@ -1,0 +1,186 @@
+[
+  [
+    {
+      "description": "Matching cities",
+      "args": [
+        {
+          "shipping": {
+            "city": "Alder"
+          },
+          "billing": {
+            "city": "Alder"
+          }
+        }
+      ],
+      "expected": true
+    },
+    {
+      "description": "Different cities",
+      "args": [
+        {
+          "shipping": {
+            "city": "Alder"
+          },
+          "billing": {
+            "city": "Birch"
+          }
+        }
+      ],
+      "expected": false
+    },
+    {
+      "description": "City names differ in capitalization",
+      "args": [
+        {
+          "shipping": {
+            "city": "alder"
+          },
+          "billing": {
+            "city": "Alder"
+          }
+        }
+      ],
+      "expected": false
+    }
+  ],
+  [
+    {
+      "description": "Equal primitive values under different keys",
+      "args": [
+        {
+          "primary": "blue",
+          "secondary": "blue"
+        },
+        "primary",
+        "secondary"
+      ],
+      "expected": true
+    },
+    {
+      "description": "The same object is selected twice",
+      "args": [
+        {
+          "primary": {
+            "color": "blue"
+          }
+        },
+        "primary",
+        "primary"
+      ],
+      "expected": true
+    },
+    {
+      "description": "Separate objects have matching contents",
+      "args": [
+        {
+          "primary": {
+            "color": "blue"
+          },
+          "secondary": {
+            "color": "blue"
+          }
+        },
+        "primary",
+        "secondary"
+      ],
+      "expected": false
+    },
+    {
+      "description": "Different primitive values",
+      "args": [
+        {
+          "primary": 1,
+          "secondary": 2
+        },
+        "primary",
+        "secondary"
+      ],
+      "expected": false
+    }
+  ],
+  [
+    {
+      "description": "Several departments",
+      "args": [
+        [
+          "sales",
+          "finance",
+          "design"
+        ]
+      ],
+      "expected": [
+        "design",
+        "finance",
+        "sales"
+      ]
+    },
+    {
+      "description": "Names with the same starting letters",
+      "args": [
+        [
+          "support",
+          "sales",
+          "service"
+        ]
+      ],
+      "expected": [
+        "sales",
+        "service",
+        "support"
+      ]
+    },
+    {
+      "description": "No departments",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  [
+    {
+      "description": "Read a name and a price",
+      "args": [
+        {
+          "name": "Notebook",
+          "price": 8
+        },
+        "name",
+        "price"
+      ],
+      "expected": [
+        "Notebook",
+        8
+      ]
+    },
+    {
+      "description": "Read properties in a different order",
+      "args": [
+        {
+          "name": "Pencil",
+          "inStock": true
+        },
+        "inStock",
+        "name"
+      ],
+      "expected": [
+        true,
+        "Pencil"
+      ]
+    },
+    {
+      "description": "Read the same field twice",
+      "args": [
+        {
+          "name": "Folder"
+        },
+        "name",
+        "name"
+      ],
+      "expected": [
+        "Folder",
+        "Folder"
+      ]
+    }
+  ]
+]
