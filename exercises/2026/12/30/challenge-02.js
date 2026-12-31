@@ -1,6 +1,8 @@
 // See README.md for challenge requirements.
 
 export function firstMissingField(response, firstField, secondField) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  if (!Object.hasOwn(response, firstField)) return firstField;
+  if (!Object.hasOwn(response, secondField)) return secondField;
+
+  return null;
 }
