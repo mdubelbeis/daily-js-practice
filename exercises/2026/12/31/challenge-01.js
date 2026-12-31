@@ -1,6 +1,6 @@
 // See README.md for challenge requirements.
 
 export function deliveryCitiesMatch(delivery) {
-  // TODO: Implement solution.
-  throw new Error('Not implemented');
+  const { shipping, billing } = delivery;
+  return shipping.city === billing.city;
 }
