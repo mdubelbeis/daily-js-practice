@@ -1,0 +1,190 @@
+[
+  [
+    {
+      "description": "Add a missing status",
+      "args": [
+        {
+          "name": "Report"
+        }
+      ],
+      "expected": {
+        "name": "Report",
+        "status": "draft"
+      }
+    },
+    {
+      "description": "Keep an existing status",
+      "args": [
+        {
+          "name": "Invoice",
+          "status": "ready"
+        }
+      ],
+      "expected": {
+        "name": "Invoice",
+        "status": "ready"
+      }
+    },
+    {
+      "description": "An existing null status is kept",
+      "args": [
+        {
+          "status": null
+        }
+      ],
+      "expected": {
+        "status": null
+      }
+    },
+    {
+      "description": "An empty record receives the default",
+      "args": [
+        {}
+      ],
+      "expected": {
+        "status": "draft"
+      }
+    }
+  ],
+  [
+    {
+      "description": "Matching strings",
+      "args": [
+        "active",
+        "active"
+      ],
+      "expected": true
+    },
+    {
+      "description": "A number and a string are different",
+      "args": [
+        5,
+        "5"
+      ],
+      "expected": false
+    },
+    {
+      "description": "Separate objects are not the same reference",
+      "args": [
+        {
+          "id": 1
+        },
+        {
+          "id": 1
+        }
+      ],
+      "expected": false
+    },
+    {
+      "description": "Two null values are equal",
+      "args": [
+        null,
+        null
+      ],
+      "expected": true
+    }
+  ],
+  [
+    {
+      "description": "Sum refunds among other transactions",
+      "args": [
+        [
+          20,
+          -5,
+          0,
+          -3
+        ]
+      ],
+      "expected": 8
+    },
+    {
+      "description": "All transactions are refunds",
+      "args": [
+        [
+          -4,
+          -7
+        ]
+      ],
+      "expected": 11
+    },
+    {
+      "description": "No refunds",
+      "args": [
+        [
+          10,
+          0,
+          6
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "description": "Empty transaction list",
+      "args": [
+        []
+      ],
+      "expected": 0
+    }
+  ],
+  [
+    {
+      "description": "The same position selects the same object",
+      "args": [
+        [
+          {
+            "id": "a"
+          },
+          {
+            "id": "b"
+          }
+        ],
+        0,
+        0
+      ],
+      "expected": true
+    },
+    {
+      "description": "Different records have different references",
+      "args": [
+        [
+          {
+            "id": "a"
+          },
+          {
+            "id": "b"
+          }
+        ],
+        0,
+        1
+      ],
+      "expected": false
+    },
+    {
+      "description": "Matching contents do not make separate objects the same reference",
+      "args": [
+        [
+          {
+            "id": "a"
+          },
+          {
+            "id": "a"
+          }
+        ],
+        0,
+        1
+      ],
+      "expected": false
+    },
+    {
+      "description": "A single record selected twice",
+      "args": [
+        [
+          {}
+        ],
+        0,
+        0
+      ],
+      "expected": true
+    }
+  ]
+]
