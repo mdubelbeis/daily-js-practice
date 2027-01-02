@@ -1,0 +1,157 @@
+[
+  [
+    {
+      "description": "Create a record for stocked items",
+      "args": [
+        [
+          "P-14",
+          8
+        ]
+      ],
+      "expected": {
+        "code": "P-14",
+        "quantity": 8
+      }
+    },
+    {
+      "description": "Create a record for a different product",
+      "args": [
+        [
+          "Q-22",
+          3
+        ]
+      ],
+      "expected": {
+        "code": "Q-22",
+        "quantity": 3
+      }
+    },
+    {
+      "description": "Create a record with zero quantity",
+      "args": [
+        [
+          "R-01",
+          0
+        ]
+      ],
+      "expected": {
+        "code": "R-01",
+        "quantity": 0
+      }
+    }
+  ],
+  [
+    {
+      "description": "Mark a product record",
+      "args": [
+        {
+          "name": "Notebook",
+          "quantity": 4
+        }
+      ],
+      "expected": {
+        "name": "Notebook",
+        "quantity": 4,
+        "source": "import"
+      }
+    },
+    {
+      "description": "Mark a user record",
+      "args": [
+        {
+          "id": "u7",
+          "active": false
+        }
+      ],
+      "expected": {
+        "id": "u7",
+        "active": false,
+        "source": "import"
+      }
+    },
+    {
+      "description": "Mark an empty record",
+      "args": [
+        {}
+      ],
+      "expected": {
+        "source": "import"
+      }
+    }
+  ],
+  [
+    {
+      "description": "Remove differently capitalized duplicates",
+      "args": [
+        [
+          "Sale",
+          "new",
+          "SALE",
+          "New"
+        ]
+      ],
+      "expected": [
+        "Sale",
+        "new"
+      ]
+    },
+    {
+      "description": "Keep distinct tags and the first spelling",
+      "args": [
+        [
+          "BLUE",
+          "blue",
+          "green"
+        ]
+      ],
+      "expected": [
+        "BLUE",
+        "green"
+      ]
+    },
+    {
+      "description": "Handle an empty array",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  [
+    {
+      "description": "Selected metric exceeds the target",
+      "args": [
+        {
+          "sales": 12,
+          "returns": 2
+        },
+        "sales",
+        10
+      ],
+      "expected": true
+    },
+    {
+      "description": "Selected metric is below the target",
+      "args": [
+        {
+          "sales": 12,
+          "returns": 2
+        },
+        "returns",
+        3
+      ],
+      "expected": false
+    },
+    {
+      "description": "Selected metric equals the target",
+      "args": [
+        {
+          "orders": 0
+        },
+        "orders",
+        0
+      ],
+      "expected": true
+    }
+  ]
+]
